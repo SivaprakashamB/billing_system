@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+    <script>
+        function addProductRow() {
+            let container = document.getElementById("product-rows");
+            let newRow = document.createElement("div");
+            newRow.innerHTML = `
+                <input type="text" name="product_id[]" placeholder="Product ID" required>
+                <input type="number" name="quantity[]" placeholder="Quantity" min="1" required>
+                <br><br>
+            `;
+            container.appendChild(newRow);
+        }
+    </script>
+</head>
+<body>
+    <h2>Billing Page</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Box 1: Customer + Products -->
+        <fieldset>
+            <legend>Customer Details</legend>
+            {{ form.customer_email }}
+            <br><br>
+
+            <div id="product-rows">
+                <input type="text" name="product_id[]" placeholder="Product ID" required>
+                <input type="number" name="quantity[]" placeholder="Quantity" min="1" required>
+            </div>
+            <br>
+            <button type="button" onclick="addProductRow()">Add New</button>
+        </fieldset>
+        <br>
+
+        <!-- Box 2: Denominations -->
+<!-- Box 2: Denominations -->
+<fieldset>
+    <legend>Denominations</legend>
+    <table border="0">
+        <tr>
+            <td>500:</td>
+            <td>{{ form.note_500 }}</td>
+        </tr>
+        <tr>
+            <td>50:</td>
+            <td>{{ form.note_50 }}</td>
+        </tr>
+        <tr>
+            <td>20:</td>
+            <td>{{ form.note_20 }}</td>
+        </tr>
+        <tr>
+            <td>10:</td>
+            <td>{{ form.note_10 }}</td>
+        </tr>
+        <tr>
+            <td>5:</td>
+            <td>{{ form.note_5 }}</td>
+        </tr>
+        <tr>
+            <td>2:</td>
+            <td>{{ form.note_2 }}</td>
+        </tr>
+        <tr>
+            <td>1:</td>
+            <td>{{ form.note_1 }}</td>
+        </tr>
+    </table>
+
+    <br>
+    <label>Cash Paid by Customer Amount:</label>
+    {{ form.cash_paid }}
+
+    <br><br>
+</fieldset>
+
+        <br>
+
+        <button type="reset">Cancel</button>
+        <button type="submit">Generate Bill</button>
+    </form>
+</body>
+</html>

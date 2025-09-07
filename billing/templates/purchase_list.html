@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Previous Purchases</title>
+</head>
+<body>
+    <h2>Previous Purchases for {{ customer.email }}</h2>
+
+    {% if purchases %}
+        <table border="1">
+            <tr>
+                <th>Purchase ID</th>
+                <th>Date</th>
+                <th>Total Net Price</th>
+                <th>Action</th>
+            </tr>
+            {% for p in purchases %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.created_at }}</td>
+                <td>{{ p.net_price }}</td>
+                <td><a href="{% url 'purchase_detail' p.id %}">View Details</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No purchases found.</p>
+    {% endif %}
+</body>
+</html>

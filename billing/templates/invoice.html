@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice</title>
+</head>
+<body>
+    <h2>Invoice</h2>
+
+    <p>
+        <a href="{% url 'customer_purchases' purchase.customer.email %}">
+            View all purchases by {{ purchase.customer.email }}
+        </a>
+    </p>
+
+    <p>Customer: {{ purchase.customer.email }}</p>
+    <p>Date: {{ purchase.created_at }}</p>
+    <p>Total Without Tax: {{ purchase.total_without_tax }}</p>
+    <p>Total Tax: {{ purchase.total_tax }}</p>
+    <p>Net Price: {{ purchase.net_price }}</p>
+    <p>Cash Paid: {{ purchase.cash_paid }}</p>
+    <p>Balance Returned: {{ purchase.balance_returned }}</p>
+
+    <h3>Items</h3>
+    <table border="1">
+        <tr>
+            <th>Product</th><th>Qty</th><th>Unit</th><th>Price</th><th>Tax%</th><th>Tax Amt</th><th>Total</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unit_price }}</td>
+            <td>{{ item.purchase_price }}</td>
+            <td>{{ item.tax_percentage }}</td>
+            <td>{{ item.tax_amount }}</td>
+            <td>{{ item.total_price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Denominations to Return</h3>
+    <ul>
+        {% for note, count in denominations.items %}
+            {% if count > 0 %}
+                <li>{{ note }} x {{ count }}</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</body>
+</html>
